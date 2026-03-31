@@ -130,6 +130,27 @@ function login(){
     }
 }
 
+// GUEST LOGIN
+function playAsGuest(){
+    playSound("themeSound");
+
+    gsap.to("#loginPage", {
+        opacity: 0,
+        duration: 0.3,
+        onComplete: () => {
+            document.getElementById("loginPage").style.display = "none";
+            document.getElementById("gamePage").style.display = "block";
+
+            gsap.from("#gamePage", {
+                opacity: 0,
+                y: 50,
+                duration: 0.5
+            });
+
+            initializeGame();
+        }
+    });
+}
 // REGISTER
 function register(){
     const user = document.getElementById("username").value.trim();

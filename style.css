@@ -131,6 +131,26 @@ canvas {
   color: white;
 }
 
+.guest-btn {
+  margin-top: 8px;
+  padding: 10px;
+  background: transparent;
+  border: 1px dashed #ffcc00;
+  color: #ffcc00;
+  cursor: pointer;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.guest-btn:hover {
+  background: rgba(255, 204, 0, 0.1);
+  border-style: solid;
+}
+
 /* ======================== */
 /* ALERT BOX                */
 /* ======================== */
@@ -194,7 +214,7 @@ canvas {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 25px;
+  gap: 15px;
   margin-top: 30px;
 }
 
@@ -210,16 +230,27 @@ canvas {
 /* MODE SELECTOR */
 .mode-selector {
   display: flex;
-  gap: 20px;
+  gap: 0;
   justify-content: center;
+  align-items: center;
 }
 
 .mode-card {
-  padding: 10px 20px;
+  padding: 10px 24px;
   border: 1px solid #ffcc00;
-  border-radius: 12px;
+  border-radius: 0;
   cursor: pointer;
   background: transparent;
+  position: relative;
+}
+
+.mode-card:first-child {
+  border-radius: 6px 0 0 6px;
+}
+
+.mode-card:last-child {
+  border-radius: 0 6px 6px 0;
+  border-left: none;
 }
 
 .mode-card.active {
@@ -263,9 +294,9 @@ textarea {
   font-family: monospace;
 }
 
-#output {
+#output { 
+  margin-top: -1px;
   background: black;
-  padding: 10px;
   height: 300px;
   overflow: auto;
   border-radius: 8px;
@@ -281,15 +312,16 @@ textarea {
   cursor: pointer;
   font-weight: bold;
   font-family: monospace;
-  background: #ffcc00;
-  color: black;
+  background: #b8960e;
+  color: #111;
   transition: 0.3s;
-  box-shadow: 0 0 10px #ffcc00, 0 0 20px #ffcc00;
+  box-shadow: none;
 }
 
 .action-btn:hover {
   transform: scale(1.05);
-  box-shadow: 0 0 20px #ffcc00, 0 0 40px #ffcc00;
+  background: #d4ab12;
+  box-shadow: none;
 }
 
 /* EXECUTE CODE BUTTON CENTER */
@@ -299,9 +331,13 @@ textarea {
   margin-top: 20px;         
 }
 #hintBtn {
-  background: #00ffcc;
-  box-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
-  color: black;
+  background: #0a9e7e;
+  box-shadow: none;
+  color: #111;
+}
+
+#hintBtn:hover {
+  background: #0cc09a;
 }
 
 /* ======================== */
@@ -327,7 +363,7 @@ textarea {
   justify-content: center;
   align-items: center;
   background: rgba(0,0,0,0.4);
-  box-shadow: 0 0 8px #ffcc00;
+  box-shadow: 0 0 3px rgba(255, 204, 0, 0.2);
 }
 
 /* TIMER */
