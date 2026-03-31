@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Logic Loop</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body class="dark">
+
+<canvas id="bgCanvas"></canvas>
+
+<!-- Sounds -->
+<audio id="successSound" src="success.mp3"></audio>
+<audio id="errorSound" src="error.mp3"></audio>
+<audio id="clickSound" src="click.mp3"></audio>
+<audio id="themeSound" src="theme.mp3"></audio>
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HOME PAGE -->
+<div id="homePage">
+  <div class="hero-content">
+    <h1 class="glitch" data-text="Logic Loop">Logic Loop</h1>
+    <p>CRACK THE CODE. BYPASS THE SYSTEM.</p>
+    <button id="playBtn" class="cyber-btn">INITIALIZE_SESSION</button>
+  </div>
+</div>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" style="display:none;">
+  <div class="login-container">
+    <h2 class="login-title" id="formTitle">SYSTEM LOGIN</h2>
+    <p class="login-sub" id="formSub">Authenticate to access the Logic Loop network</p>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button class="login-btn" id="submitBtn" onclick="login()">ACCESS SYSTEM</button>
+    <p style="margin-top:10px; font-size:12px; color:#aaa;">
+      <span id="toggleRegister" style="cursor:pointer; text-decoration:underline;">New User? Register</span>
+    </p>
+  </div>
+</div>
+
+<!-- SUCCESS ALERT -->
+<div id="successAlert" class="alert-box" style="display:none;">
+  <div class="alert-content">
+    <h2>✅ Registration Successful</h2>
+    <p>Your account has been created successfully.</p>
+    <button onclick="closeAlert()">Login Now</button>
+  </div>
+</div>
+
+<!-- GAME PAGE -->
+<div id="gamePage" style="display:none;">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="mode-selector">
+      <div class="mode-card active" id="btn-beginner" onclick="setMode('beginner', this)">
+        <span class="mode-name">BEGINNER</span>
+      </div>
+      <div class="mode-card locked" id="btn-logic" onclick="setMode('logic', this)">
+        <span class="mode-name">LOGIC</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- UTILITY BUTTONS -->
+  <div class="utility-btns">
+    <button class="action-btn" onclick="toggleTheme()">Theme</button>
+    <button class="action-btn" onclick="toggleMusic()">🎵 Music</button>
+    <button class="action-btn" id="hintBtn" onclick="showHint()">💡 Hint</button>
+  </div>
+
+  <!-- TIMER -->
+  <div id="timerContainer">
+    <div id="timerBar"></div>
+  </div>
+
+  <div class="container" id="mainContainer">
+    <div class="beam-effect"></div>
+    <h3>SYSTEM_STATUS: <span id="currentModeText">BEGINNER</span></h3>
+
+    <div class="workspace">
+      <div class="editor-side">
+        <textarea id="codeArea"></textarea>
+      </div>
+      <div class="output-side">
+        <div class="output">
+          <pre id="output"></pre>
+        </div>
+      </div>
+    </div>
+
+    -- EXECUTE CODE BUTTON --
+    <div class="action-area">
+      <button class="action-btn run-btn" onclick="runCode()">▶ EXECUTE_CODE</button>
+    </div>
+  </div>
+
+  <div class="game-info">
+    <div class="stat-box">LVL: <span id="level">1</span></div>
+    <div class="stat-box">XP: <span id="score">0</span></div>
+    <div class="stat-box">SEC: <span id="timer">60</span></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
